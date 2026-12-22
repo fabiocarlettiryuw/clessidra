@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "Chat Effimera",
-  "version": "0.2.0",
+  "name": "Clessidra",
+  "version": "0.2.1",
   "description": "Stanze di chat temporanee su Libera.Chat: alla chiusura la conversazione viene cancellata dal browser.",
   "author": "Fabio C. aka ryuw",
   "icons": {
@@ -14,14 +14,14 @@
     "scripts": ["common.js", "bridge.js", "background.js"]
   },
   "action": {
-    "default_title": "Chat Effimera",
+    "default_title": "Clessidra",
     "default_popup": "popup.html",
     "default_icon": "icons/icon.svg"
   },
   "incognito": "not_allowed",
   "browser_specific_settings": {
     "gecko": {
-      "id": "chat-effimera@ryuw",
+      "id": "clessidra@ryuw",
       "strict_min_version": "142.0",
       "data_collection_permissions": {
         "required": ["personalCommunications"]

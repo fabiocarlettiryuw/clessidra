@@ -30,6 +30,6 @@ document.getElementById("join").addEventListener("submit", (event) => {
   if (room) {
     open(room, null);
   } else {
-    showError("Codice non valido. Deve avere la forma eph- seguito da 20 caratteri.");
+    showError("Codice non valido. Deve avere la forma cls- seguito da 20 caratteri.");
   }
 });

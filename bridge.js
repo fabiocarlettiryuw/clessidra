@@ -4,12 +4,12 @@
    aperte dall'estensione. Compila il modulo di accesso, riferisce alla barra chi
    entra ed esce e invia il segnale di chiusura. Deve essere autosufficiente. */
 function chatBridge(room, nick) {
-  if (window.__chatEffimera) {
+  if (window.__clessidra) {
     return;
   }
-  window.__chatEffimera = true;
+  window.__clessidra = true;
 
-  const send = (message) => window.postMessage({ chatEffimeraEvent: message }, location.origin);
+  const send = (message) => window.postMessage({ clessidraEvent: message }, location.origin);
   const isRoom = (name) => typeof name === "string" && name.toLowerCase() === room;
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
   const findNetwork = () => window.kiwi.state.networks.find((net) => net.bufferByName(room));
@@ -125,7 +125,7 @@ function chatBridge(room, nick) {
       if (event.source !== window || event.origin !== location.origin || !event.data) {
         return;
       }
-      const command = event.data.chatEffimeraCommand;
+      const command = event.data.clessidraCommand;
       if (!command) {
         return;
       }

@@ -77,7 +77,7 @@ function showPeople() {
 }
 
 function command(message) {
-  window.postMessage({ chatEffimeraCommand: message }, location.origin);
+  window.postMessage({ clessidraCommand: message }, location.origin);
 }
 
 /* ---------- Fine della chat ---------- */
@@ -236,7 +236,7 @@ window.addEventListener("message", (event) => {
   if (!session || event.source !== window || event.origin !== CONFIG.webchat) {
     return;
   }
-  const message = event.data && event.data.chatEffimeraEvent;
+  const message = event.data && event.data.clessidraEvent;
   if (message && Object.hasOwn(events, message.type) && ending !== "done") {
     events[message.type](message);
   }
@@ -246,7 +246,7 @@ window.addEventListener("message", (event) => {
 
 /* Fa spazio alla barra: la webchat occupa il 100% del corpo della pagina. */
 function mountBar() {
-  const host = document.createElement("chat-effimera-barra");
+  const host = document.createElement("clessidra-barra");
   shadow = host.attachShadow({ mode: "closed" });
   const parsed = new DOMParser().parseFromString(BAR_HTML, "text/html");
   shadow.append(...parsed.head.childNodes, ...parsed.body.childNodes);
@@ -316,7 +316,7 @@ async function start() {
   }, 5000);
 }
 
-if (!window.chatEffimeraBar) {
-  window.chatEffimeraBar = true;
+if (!window.clessidraBar) {
+  window.clessidraBar = true;
   start();
 }

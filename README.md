@@ -1,9 +1,27 @@
-# Chat Effimera
+# Clessidra
+
+    .=========================.
+    |_________________________|
+     \   ciao!     ci sei?   /
+      \  .:.:.:.:.:.:.:.:.  /
+       \   .:.:.:.:.:.:.   /
+        \    .:.:.:.:.    /
+         \     .:.:.     /          C L E S S I D R A
+          \      .      /           -----------------
+           )     :     (            la chat che svanisce
+          /      .      \           quando la chiudi
+         /       :       \
+        /        .        \         by ryuw
+       /        .:.        \
+      /       .:.:.:.       \
+     /      .:.:.:.:.:.      \
+    |____.:.:.:.:.:.:.:.:.____|
+    '========================='
 
 Estensione Firefox per chat di gruppo temporanee. Usa la webchat pubblica di
 [Libera.Chat](https://libera.chat) (KiwiIRC): non serve nessun server proprio.
 
-> **Stato: in sviluppo (0.2.0).** Si installa solo come componente temporaneo,
+> **Stato: in sviluppo (0.2.1).** Si installa solo come componente temporaneo,
 > perché non è ancora firmata da Mozilla: sparisce al riavvio di Firefox.
 
 ## Installazione
@@ -40,7 +58,7 @@ I tempi si cambiano in `common.js`.
 - **Contenitore usa e getta:** ogni stanza si apre in un contenitore Firefox
   dedicato. Rimuovendolo, Firefox cancella localStorage, cookie, IndexedDB e
   cache della chat. Si chiudono anche i link aperti dalla chat.
-- **Nome della stanza:** è l'hash di un segreto casuale (`##eph-` + 100 bit).
+- **Nome della stanza:** è l'hash di un segreto casuale (`##cls-` + 100 bit).
   Per chiudere la stanza si pubblica il segreto, che gli altri verificano:
   un partecipante non può falsificare il segnale.
 - **Scheda normale, non iframe:** Libera.Chat non permette di includere la

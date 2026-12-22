@@ -4,8 +4,8 @@
 
 const CONFIG = {
   webchat: "https://web.libera.chat",
-  containerName: "Chat effimera",
-  roomPrefix: "##eph-",
+  containerName: "Clessidra",
+  roomPrefix: "##cls-",
   // Secondi di attesa dopo l'uscita di chi ha creato la stanza.
   ownerGraceSeconds: 60,
   // Minuti senza messaggi prima della chiusura automatica.
@@ -14,9 +14,9 @@ const CONFIG = {
   idleWarningSeconds: 60,
 };
 
-const CLOSE_MARK = "[chat-effimera:chiudi]";
+const CLOSE_MARK = "[clessidra:chiudi]";
 const BASE32 = "abcdefghijklmnopqrstuvwxyz234567";
-const ROOM_RE = /(?:##)?eph-([a-z2-7]{20})(?![a-z2-7])/i;
+const ROOM_RE = /(?:##)?cls-([a-z2-7]{20})(?![a-z2-7])/i;
 
 function base32(bytes) {
   let bits = 0;
@@ -41,7 +41,7 @@ function base32(bytes) {
    Per chiudere la stanza si pubblica il segreto: chiunque può verificarlo,
    nessun altro può produrlo prima. */
 async function roomFromSecret(secret) {
-  const data = new TextEncoder().encode("chat-effimera/v1:" + secret);
+  const data = new TextEncoder().encode("clessidra/v1:" + secret);
   const hash = await crypto.subtle.digest("SHA-256", data);
   return CONFIG.roomPrefix + base32(new Uint8Array(hash)).slice(0, 20);
 }
@@ -50,7 +50,7 @@ function newSecret() {
   return base32(crypto.getRandomValues(new Uint8Array(20)));
 }
 
-/* Accetta il codice (eph-...), il nome del canale o il link completo. */
+/* Accetta il codice (cls-...), il nome del canale o il link completo. */
 function parseRoom(text) {
   const match = ROOM_RE.exec(text || "");
   return match ? CONFIG.roomPrefix + match[1].toLowerCase() : null;
