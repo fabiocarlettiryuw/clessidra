@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <title>Chat Effimera</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="popup">
+  <h1>Chat Effimera</h1>
+  <label for="nick">Il tuo nick</label>
+  <input id="nick" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Casuale se lo lasci vuoto">
+  <button id="create" class="primary wide" type="button">Crea una nuova stanza</button>
+  <form id="join">
+    <label for="code">Entra con un codice</label>
+    <input id="code" autocomplete="off" spellcheck="false" placeholder="eph-…">
+    <p id="error" class="error" role="alert" hidden></p>
+    <button class="wide" type="submit">Entra</button>
+  </form>
+  <p class="note">I messaggi non sono cifrati end-to-end: chi gestisce Libera.Chat può leggerli. Non scrivere password o dati riservati.</p>
+  <script src="common.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
